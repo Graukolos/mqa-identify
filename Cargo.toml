@@ -1,6 +1,6 @@
 [package]
 name = "mqa-identify"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "A minimal library, to check if a flac file has been encoded by/with MQA"
 repository = "https://github.com/Graukolos/mqa-identify"

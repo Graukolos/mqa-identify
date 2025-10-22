@@ -16,8 +16,6 @@ pub fn identify_mqa(path: impl AsRef<std::path::Path>) -> Result<bool, claxon::E
             buffer1 |= ((x as u64 ^ y as u64) >> (position + 1)) & 1;
             buffer2 |= ((x as u64 ^ y as u64) >> (position + 2)) & 1;
 
-            println!("{:b}", (x as u64 ^ y as u64));
-
             if buffer0 == 0xbe0498c88 || buffer1 == 0xbe0498c88 || buffer2 == 0xbe0498c88 {
                 return Ok(true);
             }
