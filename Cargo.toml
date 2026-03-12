@@ -1,6 +1,6 @@
 [package]
 name = "mqa-identify"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 description = "A minimal library, to check if a flac file has been encoded by/with MQA"
 repository = "https://github.com/Graukolos/mqa-identify"
@@ -8,5 +8,21 @@ license = "MIT"
 keywords = ["mqa", "audio", "flac"]
 categories = ["multimedia", "multimedia::audio"]
 
+[[bin]]
+name = "mqa-identify"
+path = "src/main.rs"
+required-features = ["bin"]
+
 [dependencies]
+clap = { version = "4.5.60", features = ["derive"], optional = true }
 claxon = "0.4.3"
+indicatif = { version = "0.18.4", optional = true, features = ["rayon"] }
+itertools = { version = "0.14.0", optional = true }
+rayon = { version = "1.11.0", optional = true }
+
+[features]
+bin = ["clap", "indicatif", "rayon", "itertools"]
+
+[profile.release]
+lto = true
+codegen-units = 1
